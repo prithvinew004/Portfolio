@@ -1,0 +1,243 @@
+/* Spinner keyframes adapted from vue-smart-loading-kit, licensed in spinner.tsx. */
+.spinner {
+  display: inline-flex;
+}
+
+.graphic {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  flex: none;
+  --spinner-duration: var(--spinner-period);
+}
+
+.circle,
+.track,
+.ringSegment,
+.orbitTrack {
+  position: absolute;
+  inset: 0;
+  border: var(--spinner-thickness) solid var(--spinner-track);
+  border-radius: 50%;
+}
+
+.circle,
+.ringSegment {
+  border-top-color: currentColor;
+  animation: spin var(--spinner-duration) linear infinite;
+}
+
+.ringSegment {
+  border-color: currentColor transparent transparent;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+  animation-delay: calc(var(--spinner-duration) * var(--spinner-phase));
+}
+
+.dots,
+.bars,
+.pulseDots {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.dots { gap: 12.5%; }
+.bars { gap: 9.375%; }
+.pulseDots { gap: 16%; }
+
+.dots > span,
+.bars > span,
+.pulseDots > span {
+  flex: none;
+  border-radius: 999px;
+  background: currentColor;
+  animation-duration: var(--spinner-duration);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-delay: calc(var(--spinner-duration) * var(--spinner-index) * var(--spinner-stagger));
+}
+
+.dots > span {
+  width: 25%;
+  height: 25%;
+  --spinner-stagger: 0.15;
+  animation-name: bounce;
+}
+
+.bars > span {
+  width: 12.5%;
+  height: 100%;
+  --spinner-stagger: 0.1;
+  animation-name: bars;
+}
+
+.pulseDots > span {
+  width: 20%;
+  height: 20%;
+  --spinner-stagger: 0.333333;
+  animation-name: pulseDots;
+}
+
+.pulseCore,
+.pulseWave {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+}
+
+.pulseCore {
+  background: currentColor;
+  animation: pulseCore var(--spinner-duration) ease-in-out infinite;
+}
+
+.pulseWave {
+  border: 2px solid currentColor;
+  animation: pulseWave var(--spinner-duration) ease-out infinite;
+}
+
+.orbitTrack {
+  border: 2px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.orbitRotator,
+.orbitDots,
+.orbitDot {
+  position: absolute;
+  inset: 0;
+}
+
+.orbitRotator,
+.orbitDots {
+  animation: spin var(--spinner-duration) linear infinite;
+}
+
+.orbitRotator > span,
+.orbitDot > span {
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.orbitRotator > span {
+  top: 8%;
+  width: 16%;
+  height: 16%;
+  animation: orbitPulse var(--spinner-duration) ease-in-out infinite;
+}
+
+.orbitDots {
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.orbitDot {
+  transform: rotate(calc(var(--spinner-index) * 120deg));
+}
+
+.orbitDot > span {
+  top: 12.5%;
+  width: 25%;
+  height: 25%;
+  animation: orbitDotsPulse var(--spinner-duration) ease-in-out infinite both;
+  animation-delay: calc(var(--spinner-index) * var(--spinner-duration) / -3);
+}
+
+.arc,
+.indeterminateArc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.arcBar {
+  transition: stroke-dasharray 0.3s ease;
+}
+
+.indeterminateArc {
+  animation: arcRotate calc(var(--spinner-duration) * 2) linear infinite;
+}
+
+.indeterminateArc .arcBar {
+  animation: arcDash calc(var(--spinner-duration) * 1.5) ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.5); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bars {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes pulseDots {
+  0%, 100% { transform: translateY(-25%) scale(0.7); opacity: 0.5; }
+  35%, 60% { transform: translateY(10%) scale(1.35); opacity: 1; }
+}
+
+@keyframes pulseCore {
+  0%, 100% { transform: scale(0.85); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes pulseWave {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  70%, 100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes orbitPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.7; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+
+@keyframes orbitDotsPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.45; }
+  35%, 60% { transform: translate(-50%, -8%) scale(1.4); opacity: 1; }
+}
+
+@keyframes arcRotate {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(270deg); }
+}
+
+@keyframes arcDash {
+  0% { stroke-dasharray: 1 150; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 70 150; stroke-dashoffset: -28; }
+  100% { stroke-dasharray: 70 150; stroke-dashoffset: -99; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graphic {
+    --spinner-duration: calc(var(--spinner-period) * 2);
+  }
+
+  /* Keep the pending indicator moving slowly despite the site's global motion reset. */
+  .graphic * {
+    animation-duration: var(--spinner-duration) !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .graphic .indeterminateArc {
+    animation-duration: calc(var(--spinner-duration) * 2) !important;
+  }
+
+  .graphic .indeterminateArc .arcBar {
+    animation-duration: calc(var(--spinner-duration) * 1.5) !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .graphic {
+    forced-color-adjust: none;
+    color: CanvasText !important;
+  }
+}

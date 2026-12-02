@@ -23,11 +23,11 @@ bun run dev      # http://localhost:3000
 ## Project layout
 
 ```
-app/            Layout, page, global styles, favicon and Open Graph image
+app/            Layout, page, route loading screen, global styles, favicon and Open Graph image
 components/
   sections/     Hero, Projects, Skills, Experience, About, GitHub activity and Contact
   gpu/          Lazy vgpu particle renderer and WGSL shaders
-  ui/           Section label and copy-email interaction
+  ui/           Shared UI including the spinner, section label, and copy-email interaction
 content/        resume.ts (all copy) and github-fallback.json
 lib/            Section rhythm constants, GitHub fetcher, cn()
 scripts/        refresh-github-fallback.mjs
