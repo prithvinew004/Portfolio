@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import { Nav } from "@/components/nav";
 import { profile, socials } from "@/content/resume";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -62,8 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }}
         />
-        <a className="skip-link" href="#main-content">Skip to content</a>
-        <Nav />
+        <noscript><span id="portfolio-no-script" hidden /></noscript>
         {children}
         <Analytics />
         <SpeedInsights />

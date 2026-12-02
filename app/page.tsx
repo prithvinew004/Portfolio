@@ -1,3 +1,4 @@
+import { Nav } from "@/components/nav";
 import { Hero } from "@/components/sections/hero";
 import { Skills } from "@/components/sections/skills";
 import { Experience } from "@/components/sections/experience";
@@ -10,6 +11,8 @@ import { LiquidCardEffects } from "@/components/gpu/liquid-card-effects";
 export default function Home() {
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Nav />
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Projects />

@@ -66,6 +66,17 @@
 
 .skip-link:focus { transform: translateY(0); }
 
+/* React streams the resolved page in a hidden wrapper and normally reveals it with a script. */
+@layer base {
+  body:has(> noscript > #portfolio-no-script) > [hidden]:has(> #main-content) {
+    display: contents !important;
+  }
+}
+
+body:has(> noscript > #portfolio-no-script):has(> [hidden] > #main-content) > .portfolio-loading {
+  display: none;
+}
+
 .nav-shell {
   border-bottom: 1px solid transparent;
   padding-top: env(safe-area-inset-top);

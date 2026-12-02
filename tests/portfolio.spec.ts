@@ -225,6 +225,12 @@ test("desktop navigation exposes exactly one active section while scrolling", as
   }
 });
 
+test("the initial fragment lands on its section after the page streams", async ({ page }) => {
+  await page.goto("/#experience");
+
+  await expect(page.locator("#experience")).toBeInViewport();
+});
+
 test("capabilities cite work and unresolved employment claims stay unpublished", async ({ page }) => {
   await page.goto("/");
 
@@ -266,6 +272,20 @@ test("the complete page stays usable across target viewports and reduced motion"
   await page.goto("/");
   await page.evaluate(() => document.documentElement.style.fontSize = "200%");
   await expectNoHorizontalOverflow(page);
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the portfolio and its GitHub link remain visible", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("main")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("region", { name: "GitHub contributions calendar" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Visit GitHub profile" })).toBeVisible();
+    await expect(page.getByText("Loading portfolio")).toBeHidden();
+  });
 });
 
 test("mobile navigation returns focus and contact survives clipboard denial", async ({ page }) => {
